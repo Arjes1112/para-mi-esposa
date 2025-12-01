@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi Amor ❤️</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+            text-align: center;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #ff758c;
+            color: white;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #carta {
+            display: none;
+            background: white;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+            line-height: 1.6;
+        }
+
+        /* FOTO */
+        #fotoEspecial {
+            width: 80%;
+            max-width: 400px;
+            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.4);
+        }
+
+        /* ANIMACIÓN DE CORAZONES */
+        .corazon {
+            position: fixed;
+            bottom: -10px;
+            font-size: 22px;
+            animation: subir 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💖 Este mensaje es solo para ti... 💖</h1>
+    <p>Presiona el botón cuando estés lista para leer…</p>
+
+    <button onclick="mostrarCarta()">💌 Ver Carta</button>
+
+    <!-- CARTA -->
+    <div id="carta">
+        <h2>Para mi hermosa Aracely ❤️</h2>
+        <img id="fotoEspecial" src="foto.jpeg" alt="Nuestra foto juntos">  <!-- FOTO -->
+        <p>
+            Hoy cumplimos un año de esta historia tan bonita que estamos escribiendo juntos,
+            y no puedo evitar sentirme el hombre más afortunado del mundo por tenerte a mi lado.
+            Porque todo cambió desde que llegaste… mi vida se llenó de luz, de calma, de metas y de sueños nuevos. <br><br>
+
+            Gracias por tu risa que me alegra el alma, por tus abrazos que me curan todo,
+            por tus ojos que siempre me hacen sentir en casa. Gracias por creer en mí,
+            por apoyarme, por quererme como soy… y por elegirme cada día. <br><br>
+
+            Hoy quiero prometerte algo simple…  
+            que mientras la vida me lo permita, seguiré cuidando este amor que tenemos,  
+            seguiré dándote motivos para sonreír, seguiré tomándote la mano fuerte  
+            para que nada nos separe. <br><br>
+
+            Feliz primer año mi amor…  
+            esto recién empieza,  
+            lo más bonito todavía está por venir,
+            por este y los demas años que nos deparan. 💖 <br><br>
+
+            Con todo mi amor,  
+            <b>tu hombre enamorado</b>
+        </p>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="musicaFondo" autoplay loop playsinline style="display:none;">
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        function mostrarCarta() {
+            document.getElementById("carta").style.display = "block";
+            document.getElementById("musicaFondo").play();
+
+            // GENERAR CORAZONES
+            for (let i = 0; i < 20; i++) {
+                let corazon = document.createElement("div");
+                corazon.classList.add("corazon");
+                corazon.textContent = "❤️";
+                corazon.style.left = Math.random() * 100 + "vw";
+                corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+                corazon.style.fontSize = (Math.random() * 15 + 15) + "px";
+                document.body.appendChild(corazon);
+            }
+        }
+    </script>
+
+</body>
+</html>
